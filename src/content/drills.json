@@ -1,0 +1,10 @@
+[
+{"id":"d1","v":"m1","kind":"Name","t":"It's Miss Pemberton. That's P, E, M, B, E, R, T, O, N.","a":["Pemberton"]},
+{"id":"d2","kind":"Phone number","t":"You can reach me on oh one six double three, nine six oh, double five seven.","a":["01633960557"],"show":"01633 960 557"},
+{"id":"d3","kind":"Price","t":"It's usually fifty pounds, but it's fifteen for students, and I'm a student.","a":["15","£15","fifteen"],"show":"£15"},
+{"id":"d4","kind":"Date","t":"We were going to meet on the thirteenth, but let's make it the thirtieth of June.","a":["30june","june30","30thjune","june30th","30thofjune"],"show":"30 June"},
+{"id":"d5","kind":"Postcode","t":"The postcode is G, V, eight, three, E, J.","a":["GV83EJ"],"show":"GV8 3EJ"},
+{"id":"d6","kind":"Email name","t":"It's all lower case. j, underscore, A, g, i, l, e, y.","a":["j_agiley"]},
+{"id":"d7","kind":"Time","t":"The bus leaves at quarter to nine. No, sorry, quarter past nine.","a":["9:15","915","9.15","quarterpastnine","quarterpast9"],"show":"9:15"},
+{"id":"d8","kind":"Word","t":"Is the accommodation close to the campus?","ask":"Is the ___ close to the campus?","a":["accommodation"]}
+]

@@ -1,0 +1,169 @@
+{
+ "p1": [
+  {
+   "id": "p1a",
+   "topic": "Home",
+   "qs": [
+    "Do you live in a house or an apartment?",
+    "Which room do you spend most time in?",
+    "What would you like to change about your home?",
+    "Is your neighbourhood a good place for children?"
+   ],
+   "tip": "Answer, give a reason, add one detail. Two or three sentences is right for Part 1."
+  },
+  {
+   "id": "p1b",
+   "topic": "Work or study",
+   "qs": [
+    "Do you work, or are you a student?",
+    "Why did you choose that job or subject?",
+    "What is the most difficult part of your day?",
+    "Would you like to do something different in the future?"
+   ],
+   "tip": "Use the tense the question uses. ‘Why did you choose’ needs the past."
+  },
+  {
+   "id": "p1c",
+   "topic": "Food",
+   "qs": [
+    "What did you eat for breakfast today?",
+    "Do you prefer eating at home or in restaurants?",
+    "Is there any food you disliked as a child?",
+    "How often do you cook for other people?"
+   ],
+   "tip": "‘Is there any food you disliked’ is a chance to use ‘used to’."
+  },
+  {
+   "id": "p1d",
+   "topic": "Phones",
+   "qs": [
+    "How often do you use your phone?",
+    "What do you mostly use it for?",
+    "When did you get your first phone?",
+    "Do you ever turn your phone off?"
+   ],
+   "tip": "Avoid one-word answers such as ‘always’. Say when, and why."
+  }
+ ],
+ "p2": [
+  {
+   "id": "c1",
+   "title": "A wedding",
+   "card": "Describe a wedding you enjoyed.",
+   "points": [
+    "whose wedding it was",
+    "where it was held",
+    "who was there"
+   ],
+   "end": "and explain why you enjoyed it.",
+   "model": "I’d like to talk about my cousin Rahul’s wedding, which I enjoyed enormously. It took place a few years ago at a place called Green Resort, not far from my home in New Delhi. All our close relatives were there, along with friends of both families, so there must have been about three hundred guests.\n\nRahul married Reema, whom he’d met at college. They’d been good friends for years before they decided to get married, and luckily both sets of parents were delighted. I helped my cousin’s family with the arrangements, from booking the venue to choosing the food, so I felt quite proud when it all came together.\n\nThe place looked beautiful. There were lights in all the trees, and everybody was dressed up in traditional clothes. My uncle, who normally lives in jeans, was wearing a gold turban. The food was superb too, especially the sweets, and I went back for more several times.\n\nWhat made it special for me was the mixture of old and new. In the afternoon we followed all the traditional customs, and in the evening we danced to Bollywood songs until about three in the morning. My feet hurt for two days. I’ve been to plenty of weddings, but that’s the one I remember best.",
+   "notes": [
+    "The 2019 guide said ‘people was dressed to kill’. It is now ‘everybody was dressed up’: the verb is fixed and the forced idiom is gone.",
+    "‘Our closed relatives’ is now ‘our close relatives’. Closed is the opposite of open.",
+    "‘Danced on Bollywood songs’ is now ‘danced to Bollywood songs’."
+   ],
+   "p3": [
+    "Why do people spend so much money on weddings?",
+    "How have weddings in your country changed in recent years?",
+    "Do you think traditional ceremonies will survive?",
+    "Is it better for couples to choose their own partner, or for families to be involved?"
+   ]
+  },
+  {
+   "id": "c2",
+   "title": "A party",
+   "card": "Describe a party you went to and enjoyed.",
+   "points": [
+    "what the party was for",
+    "where it was and who went",
+    "what you did there"
+   ],
+   "end": "and explain why you enjoyed it so much.",
+   "model": "I’d like to tell you about my youngest brother’s eighteenth birthday party, which was held last year at a hotel in New Delhi. It was quite a big event. We’d invited all our close relatives, a lot of my brother’s friends and even some of my father’s colleagues.\n\nIt started at about eleven in the morning. Everyone gathered in the main hall, and once most of the guests had arrived, my brother cut the cake. He’s rather shy, so he went bright red when we all started singing.\n\nAfter that there was a huge lunch. There was everything from pizza to traditional rice and curry, and I’m afraid I ate far too many sweets. Then my aunt organised some games for the children, but the adults ended up taking over. I’ll never forget my grandfather trying to win at musical chairs. Later on, somebody put on some Bollywood songs, and almost everyone got up to dance.\n\nThe reason I enjoyed it so much is that I’d just finished my exams, so it was the first time in months that I’d been able to relax. It was also the first time in about five years that the whole family had been in one room. Looking back, that mattered more to me than the food or the music.",
+   "notes": [
+    "One-minute notes: brother's 18th / hotel, Delhi / cake, lunch, games, dancing / why: exams over, family together.",
+    "If you run out of things to say, add a feeling, a comparison or what happened afterwards.",
+    "The examiner will stop you at two minutes. That is normal."
+   ],
+   "p3": [
+    "Why do people like to celebrate birthdays?",
+    "Are celebrations more commercial now than in the past?",
+    "What are the benefits of bringing different generations together?",
+    "Should companies organise social events for their staff?"
+   ]
+  },
+  {
+   "id": "c3",
+   "title": "A photograph",
+   "card": "Describe a favourite photo of yours.",
+   "points": [
+    "what it shows",
+    "where and when it was taken",
+    "who is in it"
+   ],
+   "end": "and explain why it is your favourite.",
+   "model": "The photo I’d like to describe is one of my grandmother and me, sitting on the steps outside her house. My father took it about ten years ago, during the school holidays, in the village where she lived.\n\nThere’s nothing special about it at first sight. It’s a bit blurred, and I’m not even looking at the camera. We’re shelling peas into a big metal bowl, and she’s laughing at something I’ve just said. I wish I could remember what it was. Behind us you can see the blue door of the house and one of her cats asleep in the sun.\n\nI keep it on my desk, and there are a couple of reasons why I love it. The first is that nobody was posing. Most of our family photos are very formal, with everyone standing in a line, but this one shows what those summers were really like. The second is that she passed away a few years later, and the house has been sold, so it’s the best record I have of that time.\n\nI’ve got thousands of pictures on my phone that I never look at. This is the only one I’ve ever had printed and framed, which probably tells you how much it means to me.",
+   "notes": [
+    "This was the exercise at the end of the 2019 speaking section.",
+    "‘Passed away’, ‘I wish I could remember’ and ‘the only one I’ve ever had printed’ show range without sounding forced."
+   ],
+   "p3": [
+    "Do people take too many photographs these days?",
+    "Can you trust photographs in the news?",
+    "Is it better to print photos or keep them on a phone?",
+    "How will the way we record our lives change in future?"
+   ]
+  },
+  {
+   "id": "c4",
+   "title": "A skill",
+   "card": "Describe a skill that took you a long time to learn.",
+   "points": [
+    "what the skill is",
+    "how you learned it",
+    "what was difficult about it"
+   ],
+   "end": "and explain how you felt when you could finally do it.",
+   "p3": [
+    "Which skills should every child learn at school?",
+    "Is it harder to learn new things as you get older?",
+    "Can online videos replace a teacher?",
+    "Which skills will be less useful in twenty years?"
+   ]
+  },
+  {
+   "id": "c5",
+   "title": "Good advice",
+   "card": "Describe a time when someone gave you good advice.",
+   "points": [
+    "who gave it to you",
+    "what the advice was",
+    "what you did"
+   ],
+   "end": "and explain why it was useful.",
+   "p3": [
+    "Who do young people usually ask for advice?",
+    "Why do some people ignore good advice?",
+    "Is it better to get advice from a friend or from an expert?",
+    "Should governments give people advice about their health?"
+   ]
+  },
+  {
+   "id": "c6",
+   "title": "A place near water",
+   "card": "Describe a place near water that you like to visit.",
+   "points": [
+    "where it is",
+    "how often you go there",
+    "what you do there"
+   ],
+   "end": "and explain why you like it.",
+   "p3": [
+    "Why are people attracted to the sea?",
+    "What problems can tourism cause in coastal areas?",
+    "Should governments limit the number of visitors to natural places?",
+    "How might access to clean water affect countries in future?"
+   ]
+  }
+ ]
+}

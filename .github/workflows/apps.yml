@@ -1,0 +1,162 @@
+# Builds the Windows, Mac and Android apps, starts each one to see that it opens,
+# then puts the installers in downloads/ so that the website serves them.
+# Run it from the Actions tab, or push a tag such as v1.0.1.
+name: Build the apps
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+concurrency: apps
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:app
+
+  windows:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npx tauri build --bundles nsis
+      - run: |
+          mkdir out
+          cp src-tauri/target/release/bundle/nsis/*.exe out/IELTS-Practice-Windows.exe
+        shell: bash
+      - name: Install it, open it and take a picture
+        shell: pwsh
+        run: |
+          Start-Process out/IELTS-Practice-Windows.exe -ArgumentList '/S' -Wait
+          $exe = Get-ChildItem "$env:LOCALAPPDATA/IELTS Practice" -Filter *.exe | Where-Object Name -ne 'uninstall.exe' | Select-Object -First 1
+          $p = Start-Process $exe.FullName -PassThru
+          Start-Sleep 15
+          if ($p.HasExited) { throw "The app closed with code $($p.ExitCode)" }
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $r = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+          $b = New-Object System.Drawing.Bitmap $r.Width, $r.Height
+          [System.Drawing.Graphics]::FromImage($b).CopyFromScreen(0, 0, 0, 0, $b.Size)
+          mkdir shots | Out-Null
+          $b.Save("$pwd/shots/windows.png")
+          Stop-Process $p
+      - uses: actions/upload-artifact@v7
+        with: { name: app-windows, path: out }
+      - uses: actions/upload-artifact@v7
+        with: { name: shot-windows, path: shots }
+
+  mac:
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: rustup target add x86_64-apple-darwin aarch64-apple-darwin
+      - run: npx tauri build --target universal-apple-darwin --bundles app,dmg
+      - name: Check the signature, open it and take a picture
+        run: |
+          mkdir out shots
+          B=src-tauri/target/universal-apple-darwin/release/bundle
+          cp "$B"/dmg/*.dmg out/IELTS-Practice-Mac.dmg
+          codesign --verify --deep --strict "$B/macos/IELTS Practice.app"
+          open "$B/macos/IELTS Practice.app"
+          sleep 15
+          pgrep -f "IELTS Practice.app" > /dev/null
+          screencapture -x shots/mac.png || true
+      - uses: actions/upload-artifact@v7
+        with: { name: app-mac, path: out }
+      - uses: actions/upload-artifact@v7
+        with: { name: shot-mac, path: shots }
+
+  android:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci && npm run build:app && npx cap sync android
+      - name: Build
+        env:
+          KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KEY" ]; then
+            echo "$KEY" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            export ANDROID_KEYSTORE="$RUNNER_TEMP/release.keystore"
+            echo "NAME=app-android" >> "$GITHUB_ENV"
+          else
+            # "publish" only takes app-*, so a build with a temporary key never replaces the one on the site.
+            echo "::warning::No release key is set, so the Android download on the website is left as it is."
+            echo "NAME=temporary-key-android" >> "$GITHUB_ENV"
+          fi
+          cd android && ./gradlew --no-daemon assembleRelease
+          mkdir ../out && cp app/build/outputs/apk/release/app-release.apk ../out/IELTS-Practice-Android.apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Install it, open it and take a picture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          script: |
+            adb install out/IELTS-Practice-Android.apk
+            adb shell am start -W -n app.vercel.ieltsguidepractice/.MainActivity
+            sleep 20
+            adb shell pidof app.vercel.ieltsguidepractice
+            mkdir -p shots && adb exec-out screencap -p > shots/android.png
+      - uses: actions/upload-artifact@v7
+        with: { name: "${{ env.NAME }}", path: out }
+      - uses: actions/upload-artifact@v7
+        with: { name: shot-android, path: shots }
+
+  # Apple does not allow a direct download, so this only proves that the iPhone project builds and opens.
+  ios:
+    needs: test
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci && npm run build:app && npx cap sync ios
+      - run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+          ID=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][0].udid')
+          xcrun simctl boot "$ID" && xcrun simctl bootstatus "$ID"
+          xcrun simctl install "$ID" build/Build/Products/Debug-iphonesimulator/App.app
+          xcrun simctl launch "$ID" app.vercel.ieltsguidepractice
+          sleep 20 && mkdir shots && xcrun simctl io "$ID" screenshot shots/ios.png
+      - uses: actions/upload-artifact@v7
+        with: { name: shot-ios, path: shots }
+
+  publish:
+    needs: [windows, mac, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: main }
+      - uses: actions/download-artifact@v8
+        with: { pattern: app-*, path: downloads, merge-multiple: true }
+      - run: |
+          node scripts/list-downloads.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add downloads src/content/downloads.json
+          git diff --cached --quiet || (git commit -m "Update the app downloads" && git push)

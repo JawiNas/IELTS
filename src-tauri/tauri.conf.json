@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "IELTS Practice",
+  "version": "../package.json",
+  "identifier": "app.vercel.ieltsguidepractice",
+  "build": { "beforeBuildCommand": "npm run build:app", "frontendDist": "../dist" },
+  "app": {
+    "windows": [{ "title": "IELTS Practice", "width": 1240, "height": 840, "minWidth": 380, "minHeight": 560 }],
+    "security": { "csp": null }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "dmg"],
+    "category": "Education",
+    "shortDescription": "Tips and timed practice for all four IELTS papers",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "macOS": { "minimumSystemVersion": "13.0", "signingIdentity": "-", "entitlements": "Entitlements.plist" },
+    "windows": { "nsis": { "installMode": "currentUser" } }
+  }
+}

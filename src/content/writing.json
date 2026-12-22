@@ -1,0 +1,447 @@
+[
+ {
+  "id": "line",
+  "task": 1,
+  "kind": "Line graph",
+  "type": "academic",
+  "title": "Travelling to work",
+  "prompt": "The graph shows the main way of travelling to work in one city between 2000 and 2025.",
+  "ask": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": {
+   "kind": "line",
+   "label": "Main way of travelling to work (% of workers)",
+   "x": [
+    "2000",
+    "2005",
+    "2010",
+    "2015",
+    "2020",
+    "2025"
+   ],
+   "max": 70,
+   "series": [
+    {
+     "name": "Car",
+     "v": [
+      62,
+      60,
+      55,
+      48,
+      41,
+      35
+     ]
+    },
+    {
+     "name": "Public transport",
+     "v": [
+      28,
+      29,
+      31,
+      35,
+      38,
+      42
+     ]
+    },
+    {
+     "name": "Bicycle",
+     "v": [
+      4,
+      5,
+      7,
+      10,
+      14,
+      17
+     ]
+    }
+   ]
+  },
+  "model": [
+   "The line graph compares the proportions of workers in one city who commuted by car, by public transport and by bicycle from 2000 to 2025.",
+   "Overall, travelling by car became far less common over the period, while the other two methods gained ground. By the end, public transport had replaced the car as the most popular way of getting to work.",
+   "In 2000, driving was clearly dominant, at 62% of commuters. This figure hardly changed in the first five years, but it then fell steadily to reach 35% in 2025. Public transport moved in the opposite direction. It accounted for 28% of journeys at the start, rose to 35% by 2015 and finished at 42%, having overtaken the car after 2020.",
+   "Cycling remained the least common choice throughout. Nevertheless, it recorded the fastest growth in relative terms, as its share more than quadrupled from 4% to 17%. As a result, the gap between cycling and driving narrowed from 58 percentage points in 2000 to only 18 by 2025."
+  ],
+  "why": "The overview comes early and has no figures. The figures are chosen, not listed. The three lines are compared with each other rather than described one by one.",
+  "plan": [
+   "Introduce: three ways of commuting, 2000 to 2025",
+   "Overview: car down, the other two up, lead changes hands",
+   "Detail 1: car and public transport, crossing after 2020",
+   "Detail 2: bicycle, small but the fastest relative growth"
+  ]
+ },
+ {
+  "id": "process",
+  "task": 1,
+  "kind": "Process",
+  "type": "academic",
+  "title": "Recycling glass",
+  "prompt": "The diagram shows how used glass bottles are recycled.",
+  "ask": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": {
+   "kind": "process",
+   "label": "How used glass bottles are recycled",
+   "steps": [
+    "Used bottles put in bins",
+    "Taken by lorry to the plant",
+    "Sorted by colour: clear, green, brown",
+    "Crushed into small pieces",
+    "Washed: labels and dirt removed",
+    "Melted in a furnace at 1,500°C",
+    "Shaped in moulds, filled, sent to shops"
+   ]
+  },
+  "model": [
+   "The diagram illustrates the stages by which used glass bottles are turned into new ones.",
+   "Overall, the process has seven steps. It begins when empty bottles are thrown into recycling bins and ends when new bottles are delivered to shops, so the same material can be used again and again.",
+   "In the first half of the process, the glass is gathered and prepared. Used bottles are collected from public bins and taken by lorry to a recycling plant. There, they are sorted by colour into clear, green and brown glass. Once they have been separated, the bottles are crushed into small pieces, which are then washed so that any labels and dirt are removed.",
+   "The second half involves turning the clean pieces into a new product. The glass is melted in a furnace at a temperature of 1,500°C. While it is still liquid, it is poured into moulds, where it takes the shape of new bottles. Finally, the finished bottles are filled and transported to shops, ready to be sold."
+  ],
+  "why": "A process uses the present simple passive: are collected, are sorted, is melted. The overview gives the number of stages, the start and the end.",
+  "plan": [
+   "Introduce: how used bottles become new ones",
+   "Overview: seven steps, from bin to shop",
+   "Detail 1: collecting, sorting, crushing, washing",
+   "Detail 2: melting, shaping, delivery"
+  ]
+ },
+ {
+  "id": "maps",
+  "task": 1,
+  "kind": "Maps",
+  "type": "academic",
+  "title": "The village of Marston",
+  "prompt": "The maps show the coastal village of Marston in 1995 and today.",
+  "ask": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": {
+   "kind": "maps",
+   "label": "The village of Marston"
+  },
+  "model": [
+   "The two maps show how the coastal village of Marston has changed since 1995.",
+   "Overall, the village has been transformed from a quiet fishing and farming community into a place designed for visitors. The main changes are along the coast and in the east, while the residential area has been left untouched.",
+   "In 1995, the eastern side of the village was occupied by farmland. This has since been replaced by a hotel, and a car park has been built directly to the south of it. The road, which used to end near the houses, has been extended eastwards to reach these new facilities.",
+   "There have also been changes along the shore. The fishing port in the west has been converted into a marina for private boats, and a café has been opened on the beach. The beach itself, however, is the same size as it was. The houses in the north-west have also been kept, and no new homes have been built."
+  ],
+  "why": "Changes up to now take the present perfect, often passive: has been replaced, have been kept. Finished facts take the past simple. Locations are exact.",
+  "plan": [
+   "Introduce: one village, two dates",
+   "Overview: from fishing and farming to tourism",
+   "Detail 1: the east, farmland to hotel and car park, longer road",
+   "Detail 2: the shore, port to marina, café, beach unchanged"
+  ]
+ },
+ {
+  "id": "bars",
+  "task": 1,
+  "kind": "Bar chart",
+  "type": "academic",
+  "title": "Reading for pleasure",
+  "prompt": "The chart shows how many hours a week people in three age groups spent reading for pleasure in one country, by format.",
+  "ask": "Summarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+  "chart": {
+   "kind": "bars",
+   "label": "Hours a week spent reading, by age",
+   "x": [
+    "16 to 29",
+    "30 to 54",
+    "55 and over"
+   ],
+   "max": 8,
+   "series": [
+    {
+     "name": "Printed books",
+     "v": [
+      1.5,
+      2.5,
+      6
+     ]
+    },
+    {
+     "name": "E-books",
+     "v": [
+      1,
+      2,
+      1.5
+     ]
+    },
+    {
+     "name": "Online articles",
+     "v": [
+      4.5,
+      3.5,
+      2
+     ]
+    }
+   ]
+  },
+  "model": null,
+  "why": "There are no years here, so do not write about trends. Compare the groups instead.",
+  "plan": [
+   "Introduce: three formats, three age groups, hours a week",
+   "Overview: print is highest for the oldest, online is highest for the youngest",
+   "Detail 1: printed books, 6 hours against 1.5",
+   "Detail 2: online articles fall with age, e-books are low everywhere"
+  ]
+ },
+ {
+  "id": "complaint",
+  "task": 1,
+  "kind": "Formal letter",
+  "type": "general",
+  "title": "A faulty laptop",
+  "prompt": "You recently bought a laptop online, but there was a problem with it. Write a letter to the company.",
+  "bullets": [
+   "give details of your purchase",
+   "describe the problem",
+   "say what you would like the company to do"
+  ],
+  "tone": "formal",
+  "model": [
+   "Dear Sir or Madam,",
+   "I am writing to complain about a laptop that I purchased from your website and to request a replacement.",
+   "I ordered the laptop, a silver Orion 14, on 3 November and paid £640 by credit card. It was delivered five days later, and my order number is 48213.",
+   "Unfortunately, the computer has been faulty from the beginning. The battery lasts for less than thirty minutes, although your website promises ten hours. In addition, the screen goes black without warning, and I have already lost an important piece of work as a result. I followed the instructions on your help page, but they made no difference.",
+   "As the laptop is less than a month old, I would like you to replace it with a new one of the same model. I would also be grateful if you could arrange for the faulty machine to be collected from my home at no cost to me. If a replacement is not available, I would expect a full refund.",
+   "I look forward to hearing from you within the next seven days.",
+   "Yours faithfully,",
+   "Arjun Mehta"
+  ],
+  "why": "The purpose is in the first line, each bullet has its own paragraph, and the ending matches ‘Dear Sir or Madam’.",
+  "plan": [
+   "Dear Sir or Madam, and why you are writing",
+   "What you bought, when, order number",
+   "Two clear faults and their effect",
+   "What you want, and by when. Yours faithfully"
+  ]
+ },
+ {
+  "id": "landlord",
+  "task": 1,
+  "kind": "Semi-formal letter",
+  "type": "general",
+  "title": "Away for two months",
+  "prompt": "You rent a flat and will be away for two months. Write a letter to your landlord.",
+  "bullets": [
+   "explain why you will be away",
+   "say who will look after the flat",
+   "ask about something that needs to be repaired"
+  ],
+  "tone": "semi-formal",
+  "model": [
+   "Dear Mr Shah,",
+   "I am writing to let you know that I will be away from the flat from 5 January until the beginning of March.",
+   "My company has asked me to train a new team at its office in Dubai. The project should take eight weeks, and I will return as soon as it is finished. The rent will continue to be paid by bank transfer on the first of each month, as usual.",
+   "While I am away, my cousin Neha will check on the flat every weekend. She will collect the post, water the plants and make sure that everything is secure. I have given her my keys, and you can reach her on 07700 900123 if there is an emergency.",
+   "There is one other matter I would like to raise. The kitchen tap has been leaking for about a week, and it is getting worse. Would it be possible to send a plumber before I leave? I am at home every evening after six.",
+   "Thank you for your help. I look forward to hearing from you.",
+   "Yours sincerely,",
+   "Kavita Rao"
+  ],
+  "why": "Polite but not stiff. ‘Would it be possible to’ suits someone you know by name.",
+  "plan": [
+   "Dear Mr or Ms + name, with the dates",
+   "The reason, and what happens to the rent",
+   "Who will visit, and how to reach them",
+   "The repair, as a polite request. Yours sincerely"
+  ]
+ },
+ {
+  "id": "friend",
+  "task": 1,
+  "kind": "Informal letter",
+  "type": "general",
+  "title": "A friend is moving here",
+  "prompt": "A friend from another country is coming to live in your city. Write a letter to your friend.",
+  "bullets": [
+   "say how you feel about the news",
+   "give advice about where to live",
+   "suggest something you could do together"
+  ],
+  "tone": "informal",
+  "model": [
+   "Hi Tom,",
+   "I’ve just read your message and I can’t stop smiling! It’s brilliant that you got the job, and even better that it’s here in Pune. After three years of video calls, we’ll finally live in the same place.",
+   "You asked where you should look for a flat. If I were you, I’d go for Baner. It’s only fifteen minutes from your new office, and there are lots of cafés and parks nearby. The centre is livelier, but the rents are much higher and the traffic will drive you mad. Whatever you do, don’t sign anything until you’ve seen the place yourself. You’re welcome to stay with me while you look around.",
+   "Once you’ve settled in, why don’t we spend a weekend in the hills at Lonavala? We could take the early train, go for a long walk and try the local sweets. The views are amazing just after the rains.",
+   "Let me know when your flight lands and I’ll pick you up from the airport.",
+   "See you soon,",
+   "Rohan"
+  ],
+  "why": "Contractions, short sentences and real feeling. ‘If I were you, I’d go for’ gives advice naturally.",
+  "plan": [
+   "Hi + first name, and your reaction",
+   "One area you recommend, and one to avoid",
+   "A plan for a weekend",
+   "See you soon"
+  ]
+ },
+ {
+  "id": "volunteer",
+  "task": 1,
+  "kind": "Formal letter",
+  "type": "general",
+  "title": "Offering to volunteer",
+  "prompt": "You have seen a notice asking for volunteers at a local animal shelter. Write a letter to the manager of the shelter.",
+  "bullets": [
+   "say why you would like to volunteer",
+   "describe your relevant experience",
+   "say when you are available and ask a question"
+  ],
+  "tone": "formal",
+  "model": null,
+  "why": "You do not know the manager's name, so begin ‘Dear Sir or Madam’ and end ‘Yours faithfully’.",
+  "plan": [
+   "Dear Sir or Madam, and where you saw the notice",
+   "Your reason: be specific",
+   "Experience, with one short example",
+   "Days and times, then your question. Yours faithfully"
+  ]
+ },
+ {
+  "id": "animals",
+  "task": 2,
+  "kind": "Discuss both views",
+  "type": "both",
+  "title": "Using animals",
+  "prompt": "Some people think that using animals for food and transport should be completely banned. Others believe that it is acceptable.",
+  "ask": "Discuss both views and give your own opinion.",
+  "model": [
+   "People disagree about whether humans have the right to use animals for meat and for work. While I understand the moral case for a complete ban, I believe that using animals is acceptable as long as they are treated humanely.",
+   "Those who support a ban argue that animals feel pain and fear just as people do. On many industrial farms, chickens and pigs are kept in crowded cages and never see daylight. Animals used for transport, such as horses and donkeys, are sometimes forced to pull heavy loads in extreme heat. Since plant- based food and motor vehicles are now widely available, supporters of this view see such suffering as unnecessary.",
+   "On the other hand, many people point out that a complete ban would cause serious harm to humans. In mountainous or desert regions, families depend on animals because crops grow poorly and roads are few. A farmer in such a place who lost the right to keep goats or a mule would lose both food and income. Meat, milk and eggs are also an affordable source of protein for people who cannot buy alternatives.",
+   "In my view, the real problem is cruelty rather than use. Governments should set strict standards for space, transport and working hours, and punish those who break them. This would remove the worst suffering without destroying the way of life of millions of people. Consumers can also help by eating less meat and by choosing products from responsible farms.",
+   "In conclusion, although the concerns about animal welfare are justified, I think that strong regulation is a fairer answer than a total ban."
+  ],
+  "why": "Each view gets a similar amount of space, and the writer's own answer appears at the start and in its own paragraph.",
+  "plan": [
+   "Answer: acceptable if animals are treated humanely",
+   "View 1: animals suffer, and there are alternatives",
+   "View 2: some communities depend on them",
+   "Your view: regulate rather than ban"
+  ]
+ },
+ {
+  "id": "crime",
+  "task": 2,
+  "kind": "Agree or disagree",
+  "type": "both",
+  "title": "Technology and crime",
+  "prompt": "Crime has increased with the advancement of technology.",
+  "ask": "To what extent do you agree or disagree?",
+  "model": [
+   "It is often claimed that modern technology is to blame for rising crime. I partly agree: technology has clearly created new kinds of crime, but it has also made many traditional offences harder to commit.",
+   "There is no doubt that the internet has opened new opportunities for criminals. Fraud that once required a face-to-face meeting can now be carried out by email or text message from another country, and a single gang can target thousands of people in a day. Elderly people who are new to online banking are especially at risk. Because the offenders are often abroad, the police find it difficult to identify them, let alone arrest them. In this sense, technology has made crime easier and more profitable.",
+   "However, the same progress has given society powerful tools for preventing crime. Security cameras discourage shoplifting and street robbery, and the images they record are regularly used in court. Modern cars are fitted with electronic keys and tracking devices, so stealing one is far more difficult than it was thirty years ago. DNA testing has allowed detectives to solve cases that had been closed for decades. People also carry less cash than before, which leaves thieves with less to take.",
+   "For these reasons, I would say that technology has changed the nature of crime rather than simply increasing it. The best response is to teach people how to protect themselves online and to train more police officers in digital investigation.",
+   "In conclusion, although technology has led to a rise in online offences, I do not accept that it has made crime worse in every respect."
+  ],
+  "why": "A balanced answer is fine when it is clear. The first paragraph says exactly which part the writer accepts.",
+  "plan": [
+   "Answer: partly agree, new crimes but better prevention",
+   "Body 1: online fraud, across borders",
+   "Body 2: cameras, tracking, DNA",
+   "Conclusion: crime has changed, not simply grown"
+  ]
+ },
+ {
+  "id": "apps",
+  "task": 2,
+  "kind": "Two-part question",
+  "type": "both",
+  "title": "Children and apps",
+  "prompt": "Many children now use mobile applications excessively, day and night.",
+  "ask": "Why do you think this is so? What can parents do to prevent the situation from getting worse?",
+  "model": [
+   "In many homes, children spend several hours a day on mobile applications. This essay will suggest that the design of these applications and the busy lives of parents are the main causes, and that clear rules and better alternatives are the most effective remedies.",
+   "One reason for this habit is that applications are built to be difficult to put down. Games offer rewards every few minutes, and video platforms start the next clip automatically, so a child who intended to watch for ten minutes may still be watching an hour later. Another reason lies in family life. When both parents work long hours, a phone is an easy way to keep a child quiet and safe indoors. In crowded cities, where there are few parks, children may also have nowhere else to play.",
+   "Parents can do a great deal to improve matters. The first step is to set simple rules, such as no phones during meals and none in the bedroom at night, and to follow the same rules themselves. Children copy what they see, so a father who checks his messages at dinner cannot expect his son to behave differently. Parents should also offer something more attractive in place of the screen. Joining a sports club, cooking together or inviting friends home gives children the company and excitement that they look for online. Finally, most phones now allow adults to limit daily use, which is helpful with younger children.",
+   "In conclusion, children overuse applications because these are designed to hold their attention and because busy families rely on them. Consistent rules and enjoyable alternatives would do much to reduce the problem."
+  ],
+  "why": "Two questions, two body paragraphs. Neither is left out or squeezed into a line.",
+  "plan": [
+   "Answer both questions in one sentence each",
+   "Body 1: designed to hold attention, busy families",
+   "Body 2: clear rules, better alternatives",
+   "Conclusion: consistency"
+  ]
+ },
+ {
+  "id": "traffic",
+  "task": 2,
+  "kind": "Problems and solutions",
+  "type": "both",
+  "title": "Traffic in cities",
+  "prompt": "Traffic congestion has become one of the major issues in cities.",
+  "ask": "What problems does it cause, and how can they be overcome?",
+  "model": [
+   "Heavy traffic is now a daily experience for people in most large cities. It damages both the economy and public health, but these effects can be reduced through better public transport and by discouraging unnecessary car use.",
+   "The most obvious problem is the loss of time and money. Employees arrive late and tired, deliveries are delayed, and companies pass the extra cost on to their customers. The effects on health are just as serious. Vehicles that move slowly or stand still with their engines running produce large amounts of pollution, which contributes to asthma and heart disease. In an emergency, congestion can even cost lives, since ambulances may be unable to reach a hospital in time. Residents of busy streets also suffer from constant noise.",
+   "The most effective solution is to give people a real alternative to driving. If buses had their own lanes and trains ran every few minutes, many commuters would leave their cars at home, because public transport would be the faster choice. Cities could then discourage driving in the centre by charging a fee at busy times. London introduced such a charge in 2003, and part of the income has been spent on improving transport. Employers can play a role too. Allowing staff to work from home, or to start at different times, would spread journeys more evenly through the day.",
+   "In conclusion, traffic congestion wastes time, harms health and puts lives at risk. Investment in public transport, combined with charges for driving at peak times and more flexible working hours, offers the best way forward."
+  ],
+  "why": "The solutions answer the problems that were raised, and one real example is used.",
+  "plan": [
+   "Problems for money and health; solutions exist",
+   "Body 1: lost time, pollution, emergencies",
+   "Body 2: bus lanes, charges, flexible work",
+   "Conclusion: combine them"
+  ]
+ },
+ {
+  "id": "payment",
+  "task": 2,
+  "kind": "Advantages and disadvantages",
+  "type": "both",
+  "title": "Online payment",
+  "prompt": "Online payment is becoming more popular than cash and other payment methods.",
+  "ask": "Do the advantages of this development outweigh the disadvantages?",
+  "model": [
+   "Paying by phone or card has become normal in shops, restaurants and even small markets. Although this trend creates some risks, I believe that its benefits are considerably greater.",
+   "The main drawback is that digital payment does not suit everybody. Older people, and those in remote areas with poor internet connections, may be unable to buy basic goods if shops stop accepting cash. There is also the danger of fraud. Criminals can trick people into sharing their passwords, and a victim may lose a month’s salary within minutes. In addition, some people spend more freely when they do not see the money leaving their hands.",
+   "Nevertheless, the advantages affect far more people, and they do so every day. Online payment is fast and convenient: a bill that once meant an hour in a queue at the bank can now be paid in seconds from home. It is also safer in several ways. Shopkeepers no longer need to keep large amounts of cash, and a lost card can be blocked at once, whereas lost banknotes are rarely returned. Small businesses benefit as well. A street vendor in India can now accept payment through a printed code, without buying any expensive equipment, and the record of sales may help the vendor to obtain a loan.",
+   "Most of the disadvantages can also be reduced. Banks can improve security and teach customers about common tricks, while governments can require essential shops to continue accepting cash.",
+   "In conclusion, despite the risk of fraud and the difficulties faced by some groups, the speed, safety and opportunities offered by online payment make it a positive development overall."
+  ],
+  "why": "‘Outweigh’ needs a decision. The writer covers both sides and says which is stronger.",
+  "plan": [
+   "Answer: benefits are considerably greater",
+   "Body 1: exclusion, fraud",
+   "Body 2: speed, safety, small businesses",
+   "How to reduce the risks, then conclude"
+  ]
+ },
+ {
+  "id": "houses",
+  "task": 2,
+  "kind": "Compare",
+  "type": "both",
+  "title": "Houses or apartments",
+  "prompt": "Some people prefer to live in a house, while others believe that apartments are better.",
+  "ask": "Compare the advantages and disadvantages of each.",
+  "model": null,
+  "why": "Give houses and apartments the same amount of space.",
+  "plan": [
+   "Answer: houses suit families, apartments suit people who value location and cost",
+   "Houses: space and privacy; price, repairs, distance",
+   "Apartments: cheaper, secure, central; noise, less space",
+   "Conclusion: it depends on the stage of life"
+  ]
+ },
+ {
+  "id": "pollution",
+  "task": 2,
+  "kind": "Causes and solutions",
+  "type": "both",
+  "title": "Private vehicles",
+  "prompt": "Pollution has increased sharply as more people use private vehicles.",
+  "ask": "What are the causes of this, and what solutions can you suggest?",
+  "model": null,
+  "why": "Match each solution to a cause you have already explained.",
+  "plan": [
+   "Answer: poor public transport and cheap car loans",
+   "Causes: unreliable buses, growing suburbs, status",
+   "Solutions: frequent transport, homes near stations, fairer taxes",
+   "Conclusion: make the cleaner choice the easier one"
+  ]
+ }
+]
