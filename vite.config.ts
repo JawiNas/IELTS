@@ -12,8 +12,8 @@ export default defineConfig(({ mode }) => ({
     registerType: 'autoUpdate',
     includeAssets: ['icon.svg', 'apple-touch-icon.png'],
     manifest: {
-      name: 'IELTS Guide and Practice', short_name: 'IELTS Practice', start_url: './', scope: './', display: 'standalone',
-      description: 'Tips and timed practice for all four IELTS papers.', theme_color: '#ffcb2e', background_color: '#ffcb2e',
+      name: 'JANSMA IELTS Practice', short_name: 'IELTS Practice', start_url: './', scope: './', display: 'standalone',
+      description: 'Tips and timed practice for all four IELTS papers.', theme_color: '#06281b', background_color: '#06281b',
       icons: [{ src: 'icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icon-512.png', sizes: '512x512', type: 'image/png' }, { src: 'icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
     },
     workbox: { globPatterns: ['**/*.{js,css,html,svg,png,woff2,mp3,json}'], globIgnores: ['downloads/**'], maximumFileSizeToCacheInBytes: 5e6, navigateFallbackDenylist: [/^\/downloads\//],

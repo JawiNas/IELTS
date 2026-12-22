@@ -39,3 +39,7 @@ Learners install the website from Safari with **Share, Add to Home Screen**. To 
 ## Credits
 
 The voices are [Kokoro](https://github.com/hexgrad/kokoro) (Apache 2.0). The fonts are Outfit and Atkinson Hyperlegible Next (SIL Open Font License). This is not official IELTS material, and IELTS is a trademark of its owners.
+
+## Brand
+
+The logo is `brand/jansma-logo.png`. `scripts/trace-logo.py` turns it into the outlines in `src/ui/logo-paths.ts`, which the flat logo (`src/ui/Logo.tsx`) and the 3D one (`src/ui/logo3d.ts`) share. After changing `public/icon.svg`, run `scripts/make-icons.mjs`, then `scripts/native-images.py`, then `npx tauri icon app-icons/icon.png` for the Windows and Mac icons.

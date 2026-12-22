@@ -5,7 +5,7 @@
   "identifier": "app.vercel.ieltsguidepractice",
   "build": { "beforeBuildCommand": "npm run build:app", "frontendDist": "../dist" },
   "app": {
-    "windows": [{ "title": "IELTS Practice", "width": 1240, "height": 840, "minWidth": 380, "minHeight": 560 }],
+    "windows": [{ "title": "IELTS Practice", "width": 1240, "height": 840, "minWidth": 380, "minHeight": 560, "backgroundColor": "#06281b" }],
     "security": { "csp": null }
   },
   "bundle": {

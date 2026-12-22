@@ -24,10 +24,10 @@ const Village = ({ now }: { now?: boolean }) => (
   <svg viewBox="0 0 260 200" role="img" aria-label={now ? 'Today: houses in the north-west, a longer road, a hotel in the north-east with a car park south of it, a marina in the west, and a café on the beach' : '1995: houses in the north-west, a short road, farmland in the east, a fishing port in the west, and a beach'}>
     <rect width="260" height="200" fill="var(--soft)" /><rect y="160" width="260" height="40" fill="#bcdcf5" /><rect x="72" y="138" width="188" height="24" fill="#f3dfae" />
     <text x="10" y="18" className="v">{now ? 'Today' : '1995'}</text><text x="238" y="18" className="v">N ↑</text>
-    {[14, 38, 62, 86].map(x => <path key={x} d={`M${x} 50v-12l9-8 9 8v12z`} fill="#fff" stroke="#14213d" />)}<text x="34" y="66">Houses</text>
+    {[14, 38, 62, 86].map(x => <path key={x} d={`M${x} 50v-12l9-8 9 8v12z`} fill="#fff" stroke="#0d2a1e" />)}<text x="34" y="66">Houses</text>
     <rect x="0" y="80" width={now ? 214 : 108} height="9" fill="#5c6475" /><text x="40" y="104">Road</text>
     {now ? <><Box x={164} y={30} w={84} h={40} t="Hotel" /><Box x={164} y={96} w={84} h={30} t="Car park" /><Box x={10} y={122} w={58} h={54} t="Marina" /><Box x={96} y={128} w={46} h={24} t="Café" /></>
       : <><Box x={146} y={30} w={102} h={98} t="Farmland" f="#cfe6b8" /><Box x={10} y={122} w={58} h={54} t="Port" /></>}
     <text x="176" y="154" className="d">Beach</text><text x="150" y="186" className="d">Sea</text>
   </svg>)
-const Box = ({ x, y, w, h, t, f = '#fff' }: { x: number; y: number; w: number; h: number; t: string; f?: string }) => <g><rect x={x} y={y} width={w} height={h} fill={f} stroke="#14213d" /><text x={x + w / 2} y={y + h / 2 + 4} textAnchor="middle" className="d">{t}</text></g>
+const Box = ({ x, y, w, h, t, f = '#fff' }: { x: number; y: number; w: number; h: number; t: string; f?: string }) => <g><rect x={x} y={y} width={w} height={h} fill={f} stroke="#0d2a1e" /><text x={x + w / 2} y={y + h / 2 + 4} textAnchor="middle" className="d">{t}</text></g>
