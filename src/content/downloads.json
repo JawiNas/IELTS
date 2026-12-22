@@ -1,4 +1,8 @@
 {
+ "android": {
+  "file": "IELTS-Practice-Android.apk",
+  "size": "9 MB"
+ },
  "windows": {
   "file": "IELTS-Practice-Windows.exe",
   "size": "7 MB"
