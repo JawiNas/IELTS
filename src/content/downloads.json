@@ -3,6 +3,10 @@
   "file": "IELTS-Practice-Android.apk",
   "size": "9 MB"
  },
+ "mac": {
+  "file": "IELTS-Practice-Mac.dmg",
+  "size": "13 MB"
+ },
  "windows": {
   "file": "IELTS-Practice-Windows.exe",
   "size": "7 MB"
