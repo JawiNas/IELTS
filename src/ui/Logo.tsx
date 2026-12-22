@@ -10,11 +10,12 @@ const Flat = () => <svg className="flat" viewBox="-560 -350 1120 720" aria-hidde
 export function Logo({ intro = false, onReady }: { intro?: boolean; onReady?: (ok: boolean) => void }) {
   const ref = useRef<HTMLCanvasElement>(null), [on, setOn] = useState(false)
   useEffect(() => {
-    let stop = () => {}, gone = false
-    const start = () => import('./logo3d.ts').then(m => { if (gone || !ref.current) return; stop = m.startLogo(ref.current, { intro, still: calm() }).stop; setOn(true); onReady?.(true) }).catch(() => { if (!gone) onReady?.(false) })
-    // Only one 3D scene runs at a time, so the home page waits for the opening to finish.
-    if (intro || !document.documentElement.classList.contains('intro')) start(); else addEventListener('opening-done', start, { once: true })
-    return () => { gone = true; removeEventListener('opening-done', start); stop() }
+    let stop = () => {}, gone = false, begun = false
+    const start = () => { if (!begun) { begun = true; load() } }, load = () => import('./logo3d.ts').then(m => { if (gone || !ref.current) return; stop = m.startLogo(ref.current, { intro, still: calm() }).stop; setOn(true); onReady?.(true) }).catch(() => { if (!gone) onReady?.(false) })
+    // The footer logo waits until it is scrolled into view, and never runs at the same time as the opening.
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting && !document.documentElement.classList.contains('intro')) start() }), look = () => { io.disconnect(); io.observe(ref.current!) }
+    if (intro) start(); else { look(); addEventListener('opening-done', look) }
+    return () => { gone = true; io.disconnect(); removeEventListener('opening-done', look); stop() }
   }, [])
   return <div className={`logo3d ${on ? 'on' : ''}`} role="img" aria-label="JANSMA. One vision. Infinite horizons.">{!intro && <Flat />}<canvas ref={ref} /></div>
 }

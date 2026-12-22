@@ -73,14 +73,23 @@ export function startLogo(canvas: HTMLCanvasElement, { intro = false, still = fa
     scene.environmentRotation.y = still ? 0.4 : t * 0.35
     r.render(scene, cam)
   }
-  const loop = (now: number) => { raf = 0; if (dead) return; t0 += Math.min(intro ? 1000 : 50, now - (last || now)); last = now; draw(t0 / 1000); if (seen && !document.hidden && !still) raf = requestAnimationFrame(loop) }
-  const wake = () => { last = 0; if (!raf && !dead && seen && !document.hidden) raf = requestAnimationFrame(loop) }
+  // A device that cannot keep up gets a still logo, so that it never slows the practice down.
+  let slow = 0
+  const loop = (now: number) => {
+    raf = 0
+    if (dead) return
+    if (!intro && last && now - last < 30) { raf = requestAnimationFrame(loop); return }
+    if (!intro && last) { slow = now - last > 90 ? slow + 1 : 0; if (slow > 3) still = true }
+    t0 += Math.min(intro ? 1000 : 50, now - (last || now)); last = now; draw(t0 / 1000)
+    if (seen && !document.hidden && !still) raf = requestAnimationFrame(loop)
+  }
+  const wake = () => { last = 0; if (!still && !raf && !dead && seen && !document.hidden) raf = requestAnimationFrame(loop) }
   const move = (e: PointerEvent) => { px = (e.clientX / innerWidth) * 2 - 1; py = (e.clientY / innerHeight) * 2 - 1 }
   const tap = () => { extra += Math.PI * 2 }
   const ro = new ResizeObserver(() => { size(); if (still) draw(0); else wake() }), io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake() })
   size(); ro.observe(canvas); io.observe(canvas); document.addEventListener('visibilitychange', wake)
   if (!still && !intro) { addEventListener('pointermove', move, { passive: true }); canvas.addEventListener('click', tap) }
-  wake()
+  if (still) draw(0); else wake()
   return {
     at: s => { cancelAnimationFrame(raf); seen = false; draw(s) },
     stop: () => { dead = true; cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); document.removeEventListener('visibilitychange', wake); removeEventListener('pointermove', move); canvas.removeEventListener('click', tap); scene.traverse(o => { if (o instanceof Mesh) { o.geometry.dispose(); o.material.dispose() } }); scene.environment?.dispose(); r.dispose(); r.forceContextLoss() },

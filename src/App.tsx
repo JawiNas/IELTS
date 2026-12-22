@@ -6,6 +6,7 @@ import { best, reset, save, useStore } from './lib/store.ts'
 import { playClip, stopClip, useRoute } from './lib/hooks.ts'
 import { overall, tidy } from './lib/marking.ts'
 import { Morph } from './ui/Morph.tsx'
+import { Icon } from './ui/Icon.tsx'
 import { Logo, Mark, Opening, Word } from './ui/Logo.tsx'
 import { ListenSession, parts } from './ui/Listen.tsx'
 import { ReadSession, readSet, texts } from './ui/Read.tsx'
@@ -25,14 +26,14 @@ function Home() {
   const days = new Set(s.results.filter(r => r.at > week).map(r => new Date(r.at).toDateString())).size
   return <>
     <section className="hero"><div className="wrap hero-in">
-      <div><h1>IELTS practice for all four papers</h1><p>Timed practice, tips and model answers, updated for the computer test. It works offline and there is no account to create.</p><TypeSwitch />
+      <div><h1>IELTS practice for <em>all four papers</em></h1><p>Timed practice, tips and model answers, updated for the computer test. It works offline and there is no account to create.</p><TypeSwitch />
         <p className="after">{s.results.length ? <>You have finished {s.results.length} {s.results.length === 1 ? 'exercise' : 'exercises'}, on {days} {days === 1 ? 'day' : 'days'} this week.</> : <>New here? Start with <a href="#/listen/l1">Listening Part 1</a>. It takes about five minutes.</>}</p></div>
-      <Logo />
+      <Morph go={k => { location.hash = `#/${k}` }} />
     </div></section>
-    <section className="wrap"><h2>Pick a paper</h2><div className="pick-paper"><Morph go={k => { location.hash = `#/${k}` }} /><div className="papers">{keys.map(k => { const r = s.results.filter(r => r.skill === k), b = r.filter(r => r.total)[0]
-      return <a key={k} className={`paper ${k}`} href={`#/${k}`}><h3>{SKILLS[k].name}</h3><p>{SKILLS[k].shape}</p><p>{SKILLS[k].time}</p><span>{b ? `Last score ${b.score}/${b.total}` : r.length ? `${r.length} done` : 'Not started'}</span></a> })}</div></div></section>
+    <section className="wrap"><h2>Pick a paper</h2><div className="papers">{keys.map(k => { const r = s.results.filter(r => r.skill === k), b = r.filter(r => r.total)[0]
+      return <a key={k} className={`paper ${k}`} href={`#/${k}`}><Icon n={k} /><h3>{SKILLS[k].name}</h3><p>{SKILLS[k].shape}</p><p>{SKILLS[k].time}</p><span>{b ? `Last score ${b.score}/${b.total}` : r.length ? `${r.length} done` : 'Not started'}</span></a> })}</div></section>
     <section className="band deep"><div className="wrap"><h2>What has changed since 2019</h2><p>IELTS moved to computer in 2026, so some familiar advice no longer works.</p><Changes /></div></section>
-    <section className="wrap duo"><div><h2>Quick drills</h2><p>Five minutes on a bus is enough for one of these.</p><div className="papers small"><a className="paper listen" href="#/drills/sounds"><h3>Names and numbers</h3><p>Hear it once, type it. Eight clips.</p></a><a className="paper read" href="#/drills/words"><h3>Confusing pairs</h3><p>Affect or effect? Sixteen sentences.</p></a></div></div><Bands /></section>
+    <section className="wrap duo"><div><h2>Quick drills</h2><p>Five minutes on a bus is enough for one of these.</p><div className="papers small"><a className="paper listen" href="#/drills/sounds"><Icon n="listen" /><h3>Names and numbers</h3><p>Hear it once, type it. Eight clips.</p></a><a className="paper read" href="#/drills/words"><Icon n="read" /><h3>Confusing pairs</h3><p>Affect or effect? Sixteen sentences.</p></a></div></div><Bands /></section>
   </>
 }
 
@@ -55,7 +56,7 @@ const Row = ({ href, t, d, tag, id }: { href: string; t: string; d: string; tag:
 function Hub({ k }: { k: Skill }) {
   const { type } = useStore(), s = SKILLS[k], [tab, setTab] = useState<'practice' | 'tips'>('practice'), G = type === 'general'
   return <div className={k}>
-    <section className="top"><div className="wrap"><h1>{s.name}</h1><p>{s.line}</p><p className="facts"><b>{s.shape}</b><b>{s.time}</b></p></div></section>
+    <section className="top"><div className="wrap"><Icon n={k} /><h1>{s.name}</h1><p>{s.line}</p><p className="facts"><b>{s.shape}</b><b>{s.time}</b></p></div></section>
     <div className="wrap">
       <div className="hubbar"><div className="seg" role="group" aria-label="Show">{(['practice', 'tips'] as const).map(t => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>{t === 'practice' ? 'Practice' : 'Tips'}</button>)}</div>{(k === 'read' || k === 'write') && <TypeSwitch />}</div>
       {tab === 'tips' ? <Tips list={TIPS[k]} /> : <div className="items">
@@ -129,9 +130,9 @@ export function App() {
   else if (a === 'drills') page = b === 'words' ? <Pairs /> : <Sounds />
   else if (a === 'plan') page = <Plan />
   else if (a === 'get' && !__NATIVE__) page = <Download />
-  const Nav = ({ c }: { c: string }) => <nav className={c} aria-label="Main">{keys.map(k => <a key={k} href={`#/${k}`} className={k} aria-current={a === k ? 'page' : undefined}>{SKILLS[k].name}</a>)}<a href="#/plan" aria-current={a === 'plan' ? 'page' : undefined}>Plan</a></nav>
+  const Nav = ({ c }: { c: string }) => <nav className={c} aria-label="Main">{keys.map(k => <a key={k} href={`#/${k}`} className={k} aria-current={a === k ? 'page' : undefined}><Icon n={k} />{SKILLS[k].name}</a>)}<a href="#/plan" aria-current={a === 'plan' ? 'page' : undefined}><Icon n="plan" />Plan</a></nav>
   if (bare) return <><Opening />{page}</>
   return <><Opening /><header className="site"><div className="wrap"><a className="logo" href="#/"><Mark turn={r.join('/')} /><span><Word />IELTS Practice</span></a><Nav c="desk" />{!__NATIVE__ && <a className="btn gold small" href="#/get">Get the app</a>}</div></header>
     <main>{page}</main>
-    <footer><div className="wrap"><p>The practice texts, recordings and model answers were written for this app and are not official IELTS material. The voices are computer-generated. IELTS is a trademark of its owners, who have not reviewed or endorsed this app.</p><p>Test facts were checked in December 2026. Confirm anything that affects your booking with your test centre.</p></div></footer><Nav c="tabs" /></>
+    <footer><div className="wrap"><Logo /><div><p>The practice texts, recordings and model answers were written for this app and are not official IELTS material. The voices are computer-generated. IELTS is a trademark of its owners, who have not reviewed or endorsed this app.</p><p>Test facts were checked in December 2026. Confirm anything that affects your booking with your test centre.</p></div></div></footer><Nav c="tabs" /></>
 }
